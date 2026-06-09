@@ -1,0 +1,168 @@
+<view class="container">
+
+<!-- 消息列表 -->
+<scroll-view
+  class="msg-list"
+  scroll-y="true"
+  scroll-with-animation="true"
+  scroll-into-view="{{scrollId}}"
+>
+
+  <block wx:for="{{messages}}" wx:key="index">
+
+    <!-- 单条消息 -->
+    <view
+      id="msg{{index}}"
+      class="msg-item {{item.type}}"
+      bindlongpress="showMenu"
+      data-index="{{index}}"
+    >
+
+      <!-- 时间 -->
+      <view class="time">
+        {{item.time}}
+      </view>
+
+      <!-- ========================= -->
+      <!-- 文本消息 -->
+      <!-- ========================= -->
+<!-- 文本消息 -->
+<view
+  wx:if="{{item.msgType == 'text'}}"
+  class="bubble"
+>
+
+  <!-- 手机号消息 -->
+  <view
+    wx:if="{{item.isPhone}}"
+    class="phone-text"
+    bindtap="makePhoneCall"
+    data-phone="{{item.content}}"
+  >
+    📞 {{item.content}}
+  </view>
+
+  <!-- 普通文本 -->
+  <view wx:else>
+    {{item.content}}
+  </view>
+
+</view>
+      <!-- ========================= -->
+      <!-- 图片消息 -->
+      <!-- ========================= -->
+      <image
+        wx:if="{{item.msgType == 'image'}}"
+        class="chat-image"
+        src="{{item.content}}"
+        mode="widthFix"
+        bindtap="previewImage"
+        data-url="{{item.content}}"
+      />
+
+      <!-- ========================= -->
+      <!-- 文件消息 -->
+      <!-- ========================= -->
+      <view
+        wx:if="{{item.msgType == 'file'}}"
+        class="file-msg"
+        bindtap="downloadFile"
+        data-url="{{item.content}}"
+      >
+        📎 {{item.fileName}}
+      </view>
+
+      <!-- ========================= -->
+      <!-- 位置消息 -->
+      <!-- ========================= -->
+      <view
+        wx:if="{{item.msgType == 'location'}}"
+        class="location-card"
+        bindtap="openLocation"
+        data-latitude="{{item.latitude}}"
+        data-longitude="{{item.longitude}}"
+        data-name="{{item.name}}"
+        data-address="{{item.content}}"
+      >
+
+        <view class="location-title">
+          📍 {{item.name}}
+        </view>
+
+        <view class="location-address">
+          {{item.content}}
+        </view>
+
+      </view>
+
+    </view>
+
+  </block>
+
+</scroll-view>
+
+<!-- 清空按钮 -->
+<view
+  class="clear-btn"
+  bindtap="clearChat"
+>
+  清空聊天
+</view>
+
+<!-- 底部输入区 -->
+<view class="bottom">
+
+<!-- AI模式按钮 -->
+<view
+  class="ai-btn"
+  bindtap="toggleAI"
+>
+
+  {{aiMode ? 'AI模式' : '普通模式'}}
+
+</view>
+  <!-- 图片 -->
+  <view
+    class="img-btn"
+    bindtap="chooseImage"
+  >
+    图片
+  </view>
+
+  <!-- 文件 -->
+  <view
+    class="file-btn"
+    bindtap="chooseFile"
+  >
+    文件
+  </view>
+
+  <!-- 位置 -->
+  <view
+    class="location-btn"
+    bindtap="chooseLocation"
+  >
+    位置
+  </view>
+
+  <!-- 输入框 -->
+  <input
+    class="input"
+    placeholder="请输入消息"
+    value="{{inputValue}}"
+    bindinput="onInput"
+    confirm-type="send"
+    bindconfirm="sendMessage"
+  />
+
+  <!-- 发送 -->
+  <view
+    class="send-btn"
+    bindtap="sendMessage"
+  >
+    发送
+  </view>
+
+</view>
+
+</view>

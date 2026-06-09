@@ -1,0 +1,36 @@
+# =========================
+# 微信小程序 AI 聊天室项目
+# =========================
+
+# Node.js
+Node.js >= 18
+
+# WebSocket
+ws
+
+# 文件上传
+multer
+
+# HTTP服务
+express
+
+# AI接口请求
+axios
+
+# 本地大模型框架
+Ollama
+
+# AI模型
+qwen2.5:14b
+
+# 安装命令
+# npm install ws express multer axios
+
+# 启动 Ollama
+# ollama serve
+
+# 下载模型
+# ollama run qwen2.5:14b
+
+# 启动服务器
+# node server.js

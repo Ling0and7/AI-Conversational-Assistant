@@ -1,0 +1,141 @@
+page{
+  background:#f5f5f5;
+}
+
+.container{
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+}
+
+/* 消息列表 */
+.msg-list{
+  flex:1;
+  padding:20rpx;
+  overflow:hidden;
+}
+
+/* 消息项 */
+.msg-item{
+  margin-bottom:20rpx;
+  display:flex;
+  flex-direction:column;
+}
+
+.msg-item.left{
+  align-items:flex-start;
+}
+
+.msg-item.right{
+  align-items:flex-end;
+}
+
+/* 时间 */
+.time{
+  font-size:22rpx;
+  color:#999;
+  margin-bottom:8rpx;
+}
+
+/* 文本气泡 */
+.bubble{
+  max-width:70%;
+  padding:18rpx;
+  border-radius:16rpx;
+  background:#ffffff;
+  word-break:break-all;
+}
+
+.msg-item.right .bubble{
+  background:#95ec69;
+}
+
+/* 图片 */
+.chat-image{
+  width:320rpx;
+  border-radius:12rpx;
+}
+
+/* 文件 */
+.file-msg{
+  background:#fff;
+  padding:20rpx;
+  border-radius:14rpx;
+  max-width:420rpx;
+  word-break:break-all;
+}
+
+/* 位置卡片 */
+.location-card{
+  width:420rpx;
+  background:#fff;
+  border-radius:16rpx;
+  padding:20rpx;
+  box-shadow:0 2rpx 10rpx rgba(0,0,0,0.08);
+}
+
+.location-title{
+  font-size:30rpx;
+  font-weight:bold;
+  color:#333;
+}
+
+.location-address{
+  margin-top:10rpx;
+  font-size:24rpx;
+  color:#666;
+}
+
+/* 底部栏 */
+.bottom{
+  display:flex;
+  align-items:center;
+  padding:20rpx;
+  background:#fff;
+  border-top:1rpx solid #eee;
+}
+
+/* 输入框 */
+.input{
+  flex:1;
+  height:72rpx;
+  background:#f5f5f5;
+  border-radius:12rpx;
+  padding:0 20rpx;
+  margin:0 10rpx;
+}
+
+/* 按钮统一 */
+.img-btn,
+.file-btn,
+.location-btn,
+.send-btn,
+.clear-btn{
+  padding:14rpx 20rpx;
+  border-radius:12rpx;
+  background:#07c160;
+  color:#fff;
+  font-size:26rpx;
+  text-align:center;
+}
+
+/* 发送按钮 */
+.send-btn{
+  margin-left:10rpx;
+}
+
+/* 清除按钮 */
+.clear-btn{
+  width:220rpx;
+  margin:20rpx auto;
+}
+
+/* 模式按钮 */
+.ai-btn{
+  padding:14rpx 20rpx;
+  border-radius:12rpx;
+  background:#ff9800;
+  color:#fff;
+  font-size:26rpx;
+  margin-right:10rpx;
+}
